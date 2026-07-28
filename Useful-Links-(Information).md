@@ -1,4 +1,13 @@
 This page contains links to websites with useful information, guides, products, etc.
 
 ## Information
-- [The Power of Pixhawk](https://aurelia-aerospace.com/blogs/news/the-power-of-pixhawk)
+- [The Power of Pixhawk](https://aurelia-aerospace.com/blogs/news/the-power-of-pixhawk) - This article explains how Aurelia Aerospace uses the open-source Pixhawk ecosystem (ArduPilot and PX4 flight-controller software, paired with ground control options like Mission Planner, QGroundControl, and UGCS) to customize its drones for projects like Sierra Leone's first medical drone port, while breaking down the licensing, feature, and hardware tradeoffs customers should weigh when choosing a setup.
+-
+
+## Guides
+
+
+## Products
+- [Holybro Pixhawk 6C Flight Controller](https://holybro.com/products/pixhawk-6c?variant=45417248391357) - This is the flight controller that we are using with the plastic controller material option and the PM02 power module option.
+- [Holybro M10 GPS](https://holybro.com/collections/standard-gps-module/products/m10-gps) - This is the GPS we are using with the IST8310 magnetometer option and the standard 10-pin connector type option.
+- 
