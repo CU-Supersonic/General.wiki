@@ -4,7 +4,7 @@ This guide breaks down the basics of what the PX4 code does, why we chose it, ho
 
 ---
 
-## Overview
+## Background
 
 Our flight controller (i.e. the "brain" our our avionics) is a **Pixhawk 6c** which supports both **PX4** and **ArduPilot** (the two dominant open-source autopilot flight stacks). We chose **PX4** because:
 - Its architecture is built around small, swappable modules communicating over a message bus (uORB), which makes it the more approachable stack for writing our own custom navigation/PID/telemetry code without touching the safety-critical plumbing (sensor drivers, state estimation, failsafes, etc.).
