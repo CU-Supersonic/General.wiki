@@ -1,12 +1,10 @@
-## Current PX4 Version
-
 The current version is v1.17.0 and was synced with the upstream on 8/25/2026.
 
-## Land-Detector 
+# Land-Detector 
 
 text
 
-### Airspeed Sensor Re-Validation
+## Airspeed Sensor Re-Validation
 
 text
 
@@ -18,7 +16,7 @@ Parameters:
 
 Within this code, the parameter `ASPD_FS_T_START` is set to -1.0s by default, meaning the airspeed sensor will never be revalidated for the remainder of the flight (i.e. once it goes down once, it is down for the whole flight). This value has been changed to 1.0s so that the delay between deactivation and reactivation is half the time it takes to evaluate the land detector. We don't anticipate the airspeed sensor being deactivated for any reason other than a random spike, so there is no reason to have it deactivated for the remainder of flight.
 
-### Land Detector Parameters
+## Land Detector Parameters
 
 text
 
