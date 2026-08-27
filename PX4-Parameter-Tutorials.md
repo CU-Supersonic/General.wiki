@@ -22,7 +22,7 @@ Not all four inputs are the same kind of measurement, which matters for understa
 | XY acceleration | `vehicle_acceleration`, rotated via `vehicle_attitude` | Calibrated raw accelerometer, body-to-earth frame rotation. Not deeply fused. |
 | Rotation rate (fallback only) | `vehicle_angular_velocity` | Calibrated raw gyroscope. |
  
-## Invalid Airspeed
+## Airspeed Parameters
 
 Airspeed is the single point of failure among these, as well as the culprit for our loss of signal on TF-001. When the airspeed value is invalid:
 
@@ -41,9 +41,28 @@ Airspeed counts as invalid if it is not from a real sensor, is not finite, or is
 - The XY-velocity threshold tightens: `vel_xy_max_threshold = airspeed_invalid ? 0.7 * LNDFW_VEL_XY_MAX : LNDFW_VEL_XY_MAX`.
 - `LNDFW_ROT_MAX` only activates as a fallback when both airspeed *and* GPS/EKF groundspeed (`v_xy_valid`) are invalid at once, but with a working GPS this stays bypassed (`INFINITY`) regardless of airspeed state.
 
-## Airspeed Selector Parameters
+### Airspeed Validator
+ 
+`AirspeedValidator.cpp` runs four independent checks; **any one failing** marks airspeed invalid; **all four** must pass to be considered good:
+ 
+- **Data-stuck check** — sensor reporting an unchanging value for too long.
+- **Innovation check** — EKF's synthetic (groundspeed-minus-wind) airspeed vs. the sensor
+  reading; gated by `ASPD_FS_INNOV` (threshold) and `ASPD_FS_INTEG` (time-integrated
+  exceedance).
+- **Load factor check** — consistency between reported airspeed and required lift given
+  current load factor.
+- **First-principle check** — sanity check using pitch/throttle/airspeed-derivative
+  relationships.
 
-Within this code, the parameter `ASPD_FS_T_START` is set to -1.0s by default, meaning the airspeed sensor will never be revalidated for the remainder of the flight (i.e. once it goes down once, it is down for the whole flight). This value has been changed to 1.0s so that the delay between deactivation and reactivation is half the time it takes to evaluate the land detector. We don't anticipate the airspeed sensor being deactivated for any reason other than a random spike, so there is no reason to have it deactivated for the remainder of flight.
+Recovery logic (`update_airspeed_valid_status()`):
+
+```cpp
+} else if (_checks_clear_delay > 0.f && (timestamp - _time_checks_failed) > _checks_clear_delay * 1_s) {
+    _airspeed_valid = true;   // only reachable if _checks_clear_delay is positive
+}
+```
+
+`_checks_clear_delay` is bound to **`ASPD_FS_T_START`**, documented as *"delay before switching back to using airspeed sensor if checks indicate sensor is good. Set to a negative value to disable the re-enabling in flight."* **Default is `-1.0` — re-validation is disabled by default.** Once invalid, a sensor stays invalid for the rest of the flight regardless of how sane its readings become afterward, unless this is set positive.
 
 | Parameter | File | Meaning | Default |
 |---|---|---|---|
