@@ -15,6 +15,7 @@ This page contains links to websites with useful information, guides, products, 
 - [RFD900 TXMOD V2 Bundle](https://store.rfdesign.com.au/rfd900-txmod-v2-bundle-hs-8517-62-00-90/) - This is the telemetry package that we are using (related documentation and tools can be found here: [RFDesign Files](https://files.rfdesign.com.au/tools/)).
 - [RadioMaster TX16s MK3 Radio Controller](https://radiomasterrc.com/products/tx16s-mk3-radio-controller) - This is the radio controller that we are using with the FCC region option.
 - [RMRC Digital Airspeed Sensor](https://www.readymaderc.com/products/details/rmrc-digital-air-speed-sensor-pixhawk-ii-2) - This is the pitot tube we are using.
+- [RadioMaster XR4 ELRS Receiver](https://radiomasterrc.com/collections/elrs-receivers/products/xr4-gemini-xrossband-dual-band-expresslrs-receiver) - 
 
 ## Tools
 - [Doxygen](https://www.doxygen.nl/)
