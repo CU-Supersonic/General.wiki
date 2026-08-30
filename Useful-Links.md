@@ -17,6 +17,14 @@ This page contains links to websites with useful information, guides, products, 
 - [RMRC Digital Airspeed Sensor](https://www.readymaderc.com/products/details/rmrc-digital-air-speed-sensor-pixhawk-ii-2) - This is the pitot tube we are using.
 - [RadioMaster XR4 ELRS Receiver](https://radiomasterrc.com/collections/elrs-receivers/products/xr4-gemini-xrossband-dual-band-expresslrs-receiver) - 
 
+### Old (Testbed Radian)
+- [Holybro PM02 Power Module](https://holybro.com/collections/power-modules-pdbs/products/pm02-v3-12s-power-module) - 
+
+### New (CUSS Mark I)
+- [Castle Phoenix Edge HV 160A](https://www.castlecreations.com/en/phoenix-edge-hv/phoenix-edge-hvf-160-010-0127-00) - 
+- [Admiral Pro 6000mAh 6S 22.2V](https://motionrc.com/products/admiral-pro-6000mah-6s-22-2v-50c-lipo-battery-with-ec5-connector-multi-pack-2-batteries-adm6024-007?gad_source=1&gad_campaignid=23757726221&gbraid=0AAAAADrr98YoqbbOI9M38F36Vu9-wmqZv&gclid=CjwKCAjwqc_UBhBKEiwAWbl25sELXrp5d-dfXOSz8wPfvXBGcVme0wgXQFKXLMKRtkFCXBYjA16Q_BoCaP4QAvD_BwE)
+- [JP Hobby 120mm 12-Blade EDF](https://motionrc.com/products/jp-hobby-120mm-12-blade-edf-12s-power-system-w-760kv-motor-jph6007-106?srsltid=AfmBOoqxjMu1nk-sJ6PUujFp3lriUqavPMx4JslNkgSxYEn0h35hlsZv)
+
 ## Tools
 - [Doxygen](https://www.doxygen.nl/)
 - [SkyWire Studio](https://skywirestudio.com/)
