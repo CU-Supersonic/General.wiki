@@ -343,6 +343,10 @@ git submodule update --init --recursive
 
 **Bash (WSL):**
 ```bash
+rm -rf build/px4_fmu-v6c_default
+```
+
+```bash
 make px4_fmu-v6c_default
 ```
 
